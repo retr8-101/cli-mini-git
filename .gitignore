@@ -1,0 +1,22 @@
+# MiniGit test sandboxes & nested repositories
+.minigit/
+sandbox/
+test_env/
+tmp/
+/tmp/
+
+# Archives & Temporary diff files
+*.tar.gz
+*.tar
+*.patch
+*.diff
+
+# Editor & OS artifacts
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# Test output logs
+*.log
