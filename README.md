@@ -14,17 +14,37 @@ A lightweight, snapshot-based CLI version control tool built in Bash using `diff
 
 ## Usage
 
-Put `bin` on your PATH or call `bin/minigit` directly.
+Run `bin/minigit <command>` directly, or add `bin/` to your `PATH`.
+
+| Command | Description |
+| :--- | :--- |
+| `minigit init` | Create a repository in the current directory |
+| `minigit add <file\|dir>...` | Track files or whole directories |
+| `minigit commit -m "message"` | Save a snapshot of the tracked files |
+| `minigit status` | Show `modified`, `deleted`, `new file` and `untracked` files |
+| `minigit log` | Show commit history, newest first |
+| `minigit diff` | Compare tracked files against the last commit |
+| `minigit diff <hash>` | Compare tracked files against a commit |
+| `minigit diff <hash1> <hash2>` | Compare two commits |
+| `minigit revert <hash>` | Restore files from a commit (short hashes work) |
+
+### Example
 
 ```bash
 minigit init
-minigit add file.txt notes/
+minigit add notes.txt
 minigit commit -m "first version"
-minigit status
-minigit diff                  # working tree vs last commit
-minigit diff <hash1> <hash2>  # between two commits
+minigit diff
 minigit log
-minigit revert <hash>         # short hashes work
+minigit revert <hash>
 ```
 
-Snapshots are stored in `.minigit/commits/<sha1>.tar.gz`. Run `bash tests/test_workflow.sh` to check everything end to end.
+## How It Works
+
+Each commit is a `tar.gz` of the tracked files, named by its `sha1sum`, and stored in `.minigit/commits/`. `.minigit/index` lists tracked files, `.minigit/HEAD` holds the latest hash, and `.minigit/log.txt` holds the history.
+
+## Testing
+
+```bash
+bash tests/test_workflow.sh
+```
