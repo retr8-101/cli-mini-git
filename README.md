@@ -14,7 +14,22 @@ A lightweight, snapshot-based CLI version control tool built in Bash using `diff
 
 ## Usage
 
-Run `bin/minigit <command>` directly, or add `bin/` to your `PATH`.
+minigit is not installed system-wide. Clone the repo and call `bin/minigit` by its path from inside the project you want to track:
+
+```bash
+git clone git@github.com:retr8-101/cli-mini-git.git
+cd your-project
+/path/to/cli-mini-git/bin/minigit init
+/path/to/cli-mini-git/bin/minigit add file.txt
+```
+
+To type `minigit <command>` instead, symlink it onto your `PATH`:
+
+```bash
+ln -s /path/to/cli-mini-git/bin/minigit ~/.local/bin/minigit
+```
+
+In the table below, `minigit` stands for either form.
 
 | Command | Description |
 | :--- | :--- |
