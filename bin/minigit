@@ -1,0 +1,32 @@
+#!/bin/bash
+
+script_dir=$(dirname "$(readlink -f "$0")")
+source "$script_dir/../utils/common.sh"
+source "$script_dir/../utils/hash.sh"
+
+usage() {
+    cat <<USAGE
+Usage: minigit <command> [args]
+
+Commands:
+  init                      create a repository in the current directory
+  add <file|dir>...         track files
+  commit -m "message"       save a snapshot of the tracked files
+  status                    show modified, deleted and untracked files
+  log                       show commit history
+  diff [hash1] [hash2]      compare working tree or commits
+  revert <hash>             restore files from a commit
+USAGE
+}
+
+cmd="$1"
+case "$cmd" in
+    init|add|commit|status|log|diff|revert) ;;
+    help|-h|--help) usage; exit 0 ;;
+    "") usage; exit 1 ;;
+    *) usage >&2; die "Unknown command '$cmd'" ;;
+esac
+
+shift
+source "$script_dir/../lib/$cmd.sh"
+"cmd_$cmd" "$@"
